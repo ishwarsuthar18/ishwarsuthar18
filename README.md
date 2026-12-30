@@ -13,7 +13,7 @@
   <a href="https://ishwar.live"><img alt="ishwar.live" src="https://img.shields.io/badge/ishwar.live-111827?style=for-the-badge&logo=vercel&logoColor=white" /></a>
   <a href="https://leetcode.com/u/ishwarsuthar18/"><img alt="LeetCode • ishwarsuthar18" src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" /></a>
   <a href="https://www.linkedin.com/in/ishwar-suthar-4aa21a322"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" /></a>
-  <a href="https://x.com/ishwar"><img alt="X @ishwar" src="https://img.shields.io/badge/%40ishwar-111827?style=for-the-badge&logo=x&logoColor=white" /></a>
+  <a href="https://x.com/panthera00010"><img alt="X @panthera00010" src="https://img.shields.io/badge/%40panthera00010-111827?style=for-the-badge&logo=x&logoColor=white" /></a>
 </p>
 
 ---
