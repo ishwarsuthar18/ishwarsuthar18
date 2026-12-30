@@ -148,8 +148,10 @@ Git · GitHub · GitHub Actions (CI/CD) · Postman · Vercel · Docker
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=ishwarsuthar18&theme=tokyonight&hide_border=true" alt="Ishwar’s GitHub contribution streak" />
-  <br/>
-  <a href="https://github.com/ishwarsuthar18#js-contribution-activity">View my contribution activity</a>
+</p>
+
+<p align="center">
+  <img src="https://ghchart.rshah.org/26a641/ishwarsuthar18" width="100%" alt="Ishwar Suthar’s GitHub contributions over the past year" />
 </p>
 
 <p align="center">
