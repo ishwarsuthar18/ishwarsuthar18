@@ -45,7 +45,7 @@ class Ishwar:
 <p>Aether uses WebRTC to connect the two devices directly.</p>
 <code>TypeScript · Node.js · WebRTC</code>
 <br/><br/>
-<a href="https://github.com/ishwarsuthar18/my-aether">Source</a> · <a href="https://aether-theta.vercel.app">Demo</a>
+<a href="https://github.com/ishwarsuthar18/my-aether">Source</a> · <a href="https://my-aether-theta.vercel.app/">Demo</a>
 </td>
 </tr>
 </table>
