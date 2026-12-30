@@ -147,22 +147,10 @@ Git · GitHub · GitHub Actions (CI/CD) · Postman · Vercel · Docker
 ## 📊 GitHub stats
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=ishwarsuthar18&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&rank_icon=github" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ishwarsuthar18&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" />
+  <img src="https://streak-stats.demolab.com/?user=ishwarsuthar18&theme=tokyonight&hide_border=true" alt="Ishwar’s GitHub contribution streak" />
+  <br/>
+  <a href="https://github.com/ishwarsuthar18#js-contribution-activity">View my contribution activity</a>
 </p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=ishwarsuthar18&theme=tokyonight&hide_border=true" />
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg" />
-    <img src="./assets/snake.svg" alt="contribution snake" />
-  </picture>
-</p>
-
-<sub>Language stats reflect public repositories.</sub>
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:543687,50:23366D,100:0B132B&height=110&section=footer" />
