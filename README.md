@@ -18,7 +18,7 @@
 
 ---
 
-## 🧑‍💻 About me
+##  About me
 
 I’m a Bioengineering student at IIT Jodhpur working on full-stack apps and machine learning. I’m building **[Aether](https://github.com/ishwarsuthar18/my-aether)** so two people can debug in the same terminal from different machines.
 
@@ -32,7 +32,7 @@ class Ishwar:
 
 ---
 
-## 🚀 Featured project
+##  Featured project
 
 <table>
 <tr>
@@ -52,7 +52,7 @@ class Ishwar:
 
 ---
 
-## 🛠️ Tech stack
+##  Tech stack
 
 <table>
 <tr>
@@ -101,7 +101,7 @@ Git · GitHub · GitHub Actions (CI/CD) · Postman · Vercel · Docker
 
 ---
 
-## 🧩 More projects
+##  More projects
 
 <table>
 <tr>
@@ -144,7 +144,7 @@ Git · GitHub · GitHub Actions (CI/CD) · Postman · Vercel · Docker
 
 ---
 
-## 📊 GitHub stats
+##  GitHub stats
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=ishwarsuthar18&theme=tokyonight&hide_border=true" alt="Ishwar’s GitHub contribution streak" />
