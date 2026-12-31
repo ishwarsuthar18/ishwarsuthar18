@@ -1,0 +1,108 @@
+name: Refresh profile stats
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render GitHub contributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, subprocess
+          day = dt.timedelta(days=1)
+          today = dt.datetime.now(dt.timezone.utc).date()
+          owner = os.environ["GITHUB_REPOSITORY_OWNER"]
+          def query(fields):
+              q = 'query { user(login: "' + owner + '") { ' + fields + ' } }'
+              return json.loads(subprocess.check_output(["gh","api","graphql","-f","query="+q]))["data"]["user"]
+          
+          joined = dt.date.fromisoformat(query("createdAt")["createdAt"][:10])
+          counts = {}
+          for year in range(joined.year, today.year+1):
+              end = min(today, dt.date(year,12,31))
+              fields = f'contributionsCollection(from:"{year}-01-01T00:00:00Z", to:"{end}T23:59:59Z")'
+              weeks = query(fields+" { contributionCalendar { weeks { contributionDays { date contributionCount } } } }")["contributionsCollection"]["contributionCalendar"]["weeks"]
+              for week in weeks:
+                  for item in week["contributionDays"]:
+                      date = dt.date.fromisoformat(item["date"])
+                      if joined <= date <= end:
+                          counts[date] = item["contributionCount"]
+          assert today in counts
+          current = best = 0
+          last = record = None
+          for date in sorted(counts):
+              if counts[date]:
+                  current = current+1 if last == date-day else 1
+                  last = date
+                  if current > best:
+                      best, record = current, date
+          if last != today and last != today-day:
+              current = 0
+          
+          def span(n, end):
+              if not n:
+                  return "No streak yet"
+              start = end-(n-1)*day
+              fmt = "%b %-d" if start.year == end.year else "%b %-d, %Y"
+              return start.strftime(fmt) + " – " + end.strftime(fmt)
+          blue, purple = "#70a5fd", "#bf91f3"
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 406" font-family="DejaVu Sans,sans-serif">',
+          '<rect x="177" width="600" height="218" rx="6" fill="#1a1b27"/>',
+          '<path d="M377 30v158M577 30v158" stroke="#9295a5"/>',
+          '<circle cx="477" cy="79" r="45" fill="none" stroke="#70a5fd" stroke-width="5" stroke-dasharray="253 30" transform="rotate(-71 477 79)"/>',
+          '<path fill="#70a5fd" d="M477 19c3 10-9 9-5 17-3-1-4-4-4-6-7 14 12 19 17 9 4-8-3-16-8-20Z"/>']
+          def label(x,y,value,size,color,weight=400):
+              svg.append(f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="middle" fill="{color}" font-weight="{weight}">{value}</text>')
+          for x,n,title,subtitle in [
+              (277,sum(counts.values()),"Total Contributions",joined.strftime("%b %-d, %Y – Present")),
+              (477,current,"Current Streak",span(current,last)),
+              (677,best,"Longest Streak",span(best,record))]:
+              color = purple if x == 477 else blue
+              label(x,89,n,30,color,700)
+              y = 156 if x == 477 else 130
+              label(x,y,title,15,color,600)
+              label(x,y+30,subtitle,13,"#2acfc8")
+          for row,name in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:
+              label(22,282+17*row,name,12,"#8490a1")
+          start = today - ((today.weekday()+1)%7 + 52*7)*day
+          peak = max([1]+[v for d,v in counts.items() if d>=start])
+          for i in range((today-start).days+1):
+              date = start+i*day
+              x,y = 52+17*(i//7),270+17*(i%7)
+              if date.day == 1 and i//7 < 52:
+                  label(x+10,255,date.strftime("%b"),13,"#8490a1")
+              count = counts.get(date,0)
+              level = 0 if not count else 1+sum(count>peak*k for k in (.15,.4,.75))
+              fill = ["#ebedf0","#9be9a8","#40c463","#30a14e","#216e39"][level]
+              svg.append(f'<rect x="{x}" y="{y}" width="14" height="14" rx="1" fill="{fill}"><title>{date}: {count}</title></rect>')
+          open("stats.svg","w",encoding="utf-8").write("\n".join(svg+["</svg>"]))
+          PY
+      - name: Publish only changed stats
+        run: |
+          mv stats.svg "$RUNNER_TEMP/stats.svg"
+          if git ls-remote --exit-code --heads origin profile-stats; then
+            git fetch --depth=1 origin profile-stats
+            git switch -c profile-stats FETCH_HEAD
+          else
+            git switch --orphan profile-stats
+          fi
+          cp "$RUNNER_TEMP/stats.svg" .
+          git add stats.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh contribution calendar and streaks'
+          git push origin HEAD:profile-stats
